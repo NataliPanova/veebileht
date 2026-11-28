@@ -30,7 +30,9 @@ body {
 
 
 .banner {
-    height: 400px;
+    
+height: 500px;
+
         background:
         linear-gradient(rgba(17, 19, 33, 0.8),
                         rgba(17, 19, 33, 0.8)),
@@ -51,7 +53,8 @@ body {
     justify-content: center;
     height: 100%;
     padding: 40px;
-    max-width: 650px;
+    max-width: 800px;
+    gap: 15px;
 }
 
 .banner h1 {
@@ -64,35 +67,37 @@ body {
     font-size: 14px;
     font-weight: 600;
     width: fit-content;
-    margin-left: 20px;
+    margin: 0 0 0 20px;
 }
 
-.banner p {
-    color: #ffffff;
-    font-size: 2em;
-    max-width: 600px;
+.banner-title {
+    color: #fff;
+    font-size: 2.5rem;
+    line-height: 1;
+    max-width: 900px;
+    font-weight: 700;
     padding-left: 20px;
-    text-align: left;
-    font-weight: bold;
-    line-height: 1.1;
-    margin-bottom: 2px;
+    margin-bottom: 20px;
 }
-
-.banner p2 {
-    color: #ffffff;
-    font-size: 1.25em;
-    max-width: 600px;
+.banner-subtitle {
+    color: #fff;
+    font-size: 1.25rem;
+    max-width: 650px;
     padding-left: 20px;
     text-align: left;
-    line-height: 1.3;
+    line-height: 1;
     margin-top: 0;
-
+    margin: 0;
 }
+
 @media (max-width: 600px) {
 
-    .banner h2 {
-        font-size: 1.2rem;
-        max-width: 80%;
+    .banner-title {
+        font-size: 1.5rem;
+    }
+
+    .banner-subtitle {
+        font-size: 1rem;
     }
 
 }
@@ -456,7 +461,7 @@ dialog {
 
 .aluminenupp {
     align-self: flex-start;
-    margin-top: auto;
+    margin-top: 30px;
     margin-left: 20px;
     background-color: #e18931;
     width: fit-content;
@@ -832,12 +837,13 @@ dialog {
 
 .retseptid-text h1 {
     margin: 0;
+    color: #333;
 }
 
 .retseptid-text p {
     margin: 5px 0 0 0;
     font-size: 18px;
-    color: #333;
+    color: #475569;
 }
 
 .vaata-koike {
@@ -859,21 +865,22 @@ hr {
 }
 
 .eelised {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    width: 100%;
+    margin: 50px auto;
 }
 
 .eelise-kaart {
-    width: 320px;
+    width: 100%;
+    box-sizing: border-box;
     background: white;
     padding: 40px 25px;
     border-radius: 20px;
     border: 1px solid #f0dca9;
     text-align: center;
 }
-
 .ikoon {
     width: 60px;
     height: 60px;
@@ -884,17 +891,25 @@ hr {
     justify-content: center;
     align-items: center;
     font-size: 28px;
+    border: 1px solid #f0dca9
 }
+
 
 .contact-info h2{
 
     text-align: center;
+    font-size: 2.5rem;
+    color: #333;
+    margin-top: 20px;
+    margin-bottom: 30px;
+    
 }
 
 .contact-info p{
     text-align: center;
     font-size: 18px;
     margin-top: 10px;
+    margin-bottom: 50px;
 }
 
 .retseptide-grid {
@@ -968,4 +983,45 @@ hr {
     .retseptide-grid {
         grid-template-columns: 1fr;
     }
+}
+
+@media (max-width: 800px) {
+
+    .logo-black,
+    .logo-orange {
+        font-size: 24px;
+    }
+
+    .topnav a {
+        padding: 14px 12px;
+        font-size: 15px;
+    }
+
+    .nimi {
+        margin-left: 20px;
+    }
+
+}
+
+.contact-heading {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: #f8ebc8;
+    color: #333;
+    font-size: 10px;
+    font-weight: 600;
+    border: 1px solid #f0dca9
+}
+
+.eeliste-tekst h2 {
+    text-align: left;
+    font-size: 1.8rem;
+    color: #333;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    
+    
 }
