@@ -149,42 +149,41 @@ function addListeners(tulemus) {
             });
         }
 
-        // 3. Samm-sammult juhendi loomine
-        const modalSteps = document.getElementById("modalSteps");
-        modalSteps.innerHTML = "";
-        if (steps) {
-            const sammudeList = steps.split("\n");
-            sammudeList.forEach((samm, index) => {
-                let puhasTekst = samm.trim();
+// 3. step by step juhendi loomine
+const modalSteps = document.getElementById("modalSteps");
+modalSteps.innerHTML = "";
+if (steps) {
+    // Eemaldamb tühjad read enne sammude tegemist
+    const sammudeList = steps.split("\n").map(s => s.trim()).filter(s => s !== "");
+    
+    sammudeList.forEach((samm, index) => {
+        let puhasTekst = samm;
 
-                if (puhasTekst !== "") {
-                    // Kui sammu alguses on juba number (nt "1." või "1 "), lõikame selle eest ära
-                    while (
-                        puhasTekst.length > 0 &&
-                        ((puhasTekst[0] >= "0" && puhasTekst[0] <= "9") ||
-                            puhasTekst[0] === "." ||
-                            puhasTekst[0] === ")")
-                    ) {
-                        puhasTekst = puhasTekst.slice(1).trim();
-                    }
-
-                    const li = document.createElement("li");
-
-                    // Loob ümmarguse järjekorranumbri (1, 2, 3...)
-                    const numberSpan = document.createElement("span");
-                    numberSpan.className = "step-number";
-                    numberSpan.textContent = index + 1;
-
-                    // Loob sammu teksti ilma alguse numbrita
-                    const tekstSpan = document.createElement("span");
-                    tekstSpan.textContent = puhasTekst;
-
-                    li.append(numberSpan, tekstSpan);
-                    modalSteps.appendChild(li);
-                }
-            });
+        // Kui sammu alguses on juba number, võtab selle eest ära
+        while (
+            puhasTekst.length > 0 &&
+            ((puhasTekst[0] >= "0" && puhasTekst[0] <= "9") ||
+                puhasTekst[0] === "." ||
+                puhasTekst[0] === ")")
+        ) {
+            puhasTekst = puhasTekst.slice(1).trim();
         }
 
+        const li = document.createElement("li");
+
+        // Loob ümmargused numbrite ringid
+        const numberSpan = document.createElement("span");
+        numberSpan.className = "step-number";
+        numberSpan.textContent = index + 1;
+
+        // Loob steppi teksti ilma alguse numbrita
+        const tekstSpan = document.createElement("span");
+        tekstSpan.textContent = puhasTekst;
+
+        li.append(numberSpan, tekstSpan);
+        modalSteps.appendChild(li);
+    });
+}
         // Avab pop-up akna ekraanile
         modal.showModal();
     });
